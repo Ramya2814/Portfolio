@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramya | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(20px, -20px) scale(1.1); }
+        }
+        /* Custom styles for the details element */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-gray-900/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="font-bold text-white">R</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">Ramya.</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-gray-300 hover:text-indigo-400 font-medium transition">About</a>
+                    <a href="#skills" class="text-gray-300 hover:text-indigo-400 font-medium transition">Skills</a>
+                    <a href="#projects" class="text-gray-300 hover:text-indigo-400 font-medium transition">Projects</a>
+                    <a href="#achievements" class="text-gray-300 hover:text-indigo-400 font-medium transition">Achievements</a>
+                    <a href="#contact" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition shadow-lg shadow-indigo-900/50">Contact Me</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Projects</a>
+                <a href="#achievements" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Achievements</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-indigo-400 hover:text-indigo-300 hover:bg-gray-800">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden flex items-center">
+        <!-- Background Blobs -->
+        <div class="blob bg-indigo-600 w-64 h-64 rounded-full top-20 left-10"></div>
+        <div class="blob bg-purple-600 w-64 h-64 rounded-full bottom-20 right-10 animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
+            <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Profile Image -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-gray-900 bg-gray-800">
+                        <!-- REPLACE THIS SRC WITH YOUR ACTUAL IMAGE URL -->
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400&h=400" alt="Ramya" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="text-center md:text-left flex-1">
+                    <h2 class="text-indigo-400 font-semibold tracking-wide uppercase text-sm mb-2">Frontend Developer</h2>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-white">
+                        I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Ramya</span>
+                    </h1>
+                    
+                    <div class="text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0 font-light">
+                        <p>I am a pre-final year CSBS student at <strong>Sri Sairam Engineering College</strong> with a passion for frontend development and UI/UX design. I actively work on real-time projects and prototypes to build meaningful digital experiences. My focus is on continuous learning to become an industry-ready developer.</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="px-8 py-3 bg-white text-gray-900 rounded-full font-bold hover:bg-gray-200 transition flex items-center justify-center gap-2">
+                            View Work <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="px-8 py-3 border border-gray-600 text-white rounded-full font-bold hover:bg-gray-800 transition flex items-center justify-center gap-2">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My Expertise</h2>
+                <div class="w-20 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Skill 1 -->
+                <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition border border-gray-700 hover:border-indigo-500/50 group text-center h-full">
+                    <div class="w-12 h-12 bg-gray-700 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="code-2" class="text-indigo-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Frontend</h3>
+                    <p class="text-gray-400 text-sm">HTML, CSS, JavaScript, React Native</p>
+                </div>
+                <!-- Skill 2 -->
+                <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition border border-gray-700 hover:border-indigo-500/50 group text-center h-full">
+                    <div class="w-12 h-12 bg-gray-700 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="palette" class="text-purple-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Design</h3>
+                    <p class="text-gray-400 text-sm">Figma, UI/UX Basics, Wireframing, Magic Patterns</p>
+                </div>
+                <!-- Skill 3 -->
+                <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition border border-gray-700 hover:border-indigo-500/50 group text-center h-full">
+                    <div class="w-12 h-12 bg-gray-700 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="wrench" class="text-pink-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Tools</h3>
+                    <p class="text-gray-400 text-sm">GitHub, VS Code</p>
+                </div>
+                <!-- Skill 4 -->
+                <div class="bg-gray-800 p-6 rounded-2xl hover:bg-gray-750 transition border border-gray-700 hover:border-indigo-500/50 group text-center h-full">
+                    <div class="w-12 h-12 bg-gray-700 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i data-lucide="brain-circuit" class="text-green-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Core Skills</h3>
+                    <p class="text-gray-400 text-sm">Design Thinking, Prototyping, Documentation, Problem Solving</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coding Profiles Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Coding Profiles</h2>
+                <div class="w-20 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- SkillRack -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-indigo-500/50 transition text-center group">
+                     <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-indigo-600/20 group-hover:text-indigo-400 transition">
+                        <i data-lucide="code-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">SkillRack</h3>
+                    <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400 mb-2">1500+</p>
+                    <p class="text-gray-400 text-sm mb-6">Points Earned</p>
+                    <!-- REPLACE # WITH YOUR SKILLRACK URL BELOW -->
+                    <a href="#" target="_blank" class="inline-flex items-center text-indigo-400 hover:text-indigo-300 text-sm font-medium transition">View Profile <i data-lucide="external-link" class="w-4 h-4 ml-1"></i></a>
+                </div>
+
+                <!-- LeetCode -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-indigo-500/50 transition text-center group">
+                     <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-600/20 group-hover:text-yellow-400 transition">
+                        <i data-lucide="terminal" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">LeetCode</h3>
+                    <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400 mb-2">200+</p>
+                    <p class="text-gray-400 text-sm mb-6">Problems Solved</p>
+                    <!-- REPLACE # WITH YOUR LEETCODE URL BELOW -->
+                    <a href="#" target="_blank" class="inline-flex items-center text-yellow-400 hover:text-yellow-300 text-sm font-medium transition">View Profile <i data-lucide="external-link" class="w-4 h-4 ml-1"></i></a>
+                </div>
+
+                <!-- GeeksforGeeks -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-indigo-500/50 transition text-center group">
+                     <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-600/20 group-hover:text-green-400 transition">
+                        <i data-lucide="brackets" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">GeeksforGeeks</h3>
+                    <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400 mb-2">800+</p>
+                    <p class="text-gray-400 text-sm mb-6">Coding Score</p>
+                     <!-- REPLACE # WITH YOUR GFG URL BELOW -->
+                    <a href="#" class="inline-flex items-center text-green-400 hover:text-green-300 text-sm font-medium transition">View Profile <i data-lucide="external-link" class="w-4 h-4 ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Featured Projects</h2>
+                    <p class="text-gray-400">Click on "View Details" to see more about each project.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-indigo-400 hover:text-indigo-300 transition mt-4 md:mt-0">
+                    View GitHub <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: BussafeStride -->
+                <div class="group bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-indigo-500/50 transition flex flex-col h-full">
+                    <div class="h-40 overflow-hidden relative bg-gray-900">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-900 to-gray-800 flex items-center justify-center">
+                            <i data-lucide="shopping-cart" class="w-10 h-10 text-indigo-400/50"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-400 transition">BussafeStride</h3>
+                        <p class="text-gray-400 text-sm mb-4">Smart Checkout System designed to reduce billing time.</p>
+                        <div class="mt-auto">
+                            <details class="group/details">
+                                <summary class="cursor-pointer inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition select-none">
+                                    <span>View Details</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1 group-open/details:rotate-180 transition-transform"></i>
+                                </summary>
+                                <div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-400 space-y-2">
+                                    <p>React Native UI screens, item scanning workflow, fast checkout process.</p>
+                                    <p><strong>Role:</strong> UI design, hardware–software integration support.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: ScanGuard -->
+                <div class="group bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-indigo-500/50 transition flex flex-col h-full">
+                    <div class="h-40 overflow-hidden relative bg-gray-900">
+                         <div class="absolute inset-0 bg-gradient-to-tr from-purple-900 to-gray-800 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-10 h-10 text-purple-400/50"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-400 transition">ScanGuard</h3>
+                        <p class="text-gray-400 text-sm mb-4">Smart Security & Attendance System using QR/RFID.</p>
+                        <div class="mt-auto">
+                            <details class="group/details">
+                                <summary class="cursor-pointer inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition select-none">
+                                    <span>View Details</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1 group-open/details:rotate-180 transition-transform"></i>
+                                </summary>
+                                <div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-400 space-y-2">
+                                    <p>Real-time updates, entry logs, admin dashboard concept.</p>
+                                    <p><strong>Role:</strong> Frontend screens, UI flow design, prototype validation.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: University Website -->
+                <div class="group bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-indigo-500/50 transition flex flex-col h-full">
+                    <div class="h-40 overflow-hidden relative bg-gray-900">
+                         <div class="absolute inset-0 bg-gradient-to-tr from-green-900 to-gray-800 flex items-center justify-center">
+                            <i data-lucide="monitor" class="w-10 h-10 text-green-400/50"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex gap-2 mb-2">
+                             <span class="px-2 py-0.5 bg-green-500/10 text-green-300 text-[10px] uppercase tracking-wide rounded border border-green-500/20">Completed</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-400 transition">University Website</h3>
+                        <p class="text-gray-400 text-sm mb-4">Responsive web pages for university information portal.</p>
+                        <div class="mt-auto">
+                            <details class="group/details">
+                                <summary class="cursor-pointer inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition select-none">
+                                    <span>View Details</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1 group-open/details:rotate-180 transition-transform"></i>
+                                </summary>
+                                <div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-400 space-y-2">
+                                    <p>Built using HTML, CSS, and JS. Focused on clean layout and accessibility.</p>
+                                    <p><strong>Role:</strong> Frontend development and component styling.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: CareConnect -->
+                <div class="group bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-indigo-500/50 transition flex flex-col h-full">
+                    <div class="h-40 overflow-hidden relative bg-gray-900">
+                         <div class="absolute inset-0 bg-gradient-to-tr from-blue-900 to-gray-800 flex items-center justify-center">
+                            <i data-lucide="message-circle-heart" class="w-10 h-10 text-blue-400/50"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-400 transition">CareConnect</h3>
+                        <p class="text-gray-400 text-sm mb-4">Medical chatbot for instant healthcare assistance.</p>
+                        <div class="mt-auto">
+                            <details class="group/details">
+                                <summary class="cursor-pointer inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition select-none">
+                                    <span>View Details</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1 group-open/details:rotate-180 transition-transform"></i>
+                                </summary>
+                                <div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-400 space-y-2">
+                                    <p>Automated responses for patient queries and appointment guidance.</p>
+                                    <p>Designed for ease of use and quick information access.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-gray-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <i data-lucide="trophy" class="text-yellow-400"></i> Achievements
+                </h2>
+                
+                <!-- Achievements Text List -->
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 mb-10">
+                    <ul class="space-y-4">
+                         <li class="flex items-start gap-4">
+                            <div class="mt-1.5 w-2 h-2 rounded-full bg-yellow-400 shrink-0"></div>
+                            <p class="text-gray-300 text-lg">Won <strong>3 Paper Presentation Competitions</strong> for innovative concepts and clear presentation skills.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1.5 w-2 h-2 rounded-full bg-yellow-400 shrink-0"></div>
+                            <p class="text-gray-300 text-lg">Won <strong>3rd Prize in Ideathon (Project Expo)</strong>.</p>
+                        </li>
+                         <li class="flex items-start gap-4">
+                            <div class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></div>
+                            <p class="text-gray-300">Created prototype concepts for BussafeStride, ScanGuard, and SHEILD.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Achievement Photo Gallery (Placeholders) -->
+                <h3 class="text-xl font-semibold mb-6 text-gray-300">Winning Moments</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Photo 1 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=600" alt="Paper Presentation Win 1" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Paper Presentation Win</p>
+                            <p class="text-xs text-gray-400">Sri Sairam Engineering College</p>
+                        </div>
+                    </div>
+                     <!-- Photo 2 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&q=80&w=600" alt="Ideathon Prize" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Ideathon - 3rd Prize</p>
+                            <p class="text-xs text-gray-400">Project Expo</p>
+                        </div>
+                    </div>
+                     <!-- Photo 3 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=600" alt="Presentation Win 2" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Paper Presentation Win</p>
+                            <p class="text-xs text-gray-400">Symposium 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internship Details -->
+             <div>
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <i data-lucide="briefcase" class="text-blue-400"></i> Experience
+                </h2>
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+                    <h3 class="text-xl font-bold text-white mb-1">University Internship</h3>
+                    <p class="text-indigo-400 text-sm mb-4">Web & UI Development</p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Worked on developing responsive interfaces, improving UI layouts, supporting testing, and helping with documentation.
+                    </p>
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Tools Used</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-700 text-gray-300 text-xs rounded-full">HTML</span>
+                                <span class="px-3 py-1 bg-gray-700 text-gray-300 text-xs rounded-full">CSS</span>
+                                <span class="px-3 py-1 bg-gray-700 text-gray-300 text-xs rounded-full">JavaScript</span>
+                                <span class="px-3 py-1 bg-gray-700 text-gray-300 text-xs rounded-full">GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteering Section -->
+    <section id="volunteering" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <i data-lucide="heart-handshake" class="text-pink-500"></i> Volunteering & Impact
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+                        <h3 class="text-xl font-bold text-white mb-4">Village Development Visits</h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Actively volunteered in village visits to spread awareness about <strong>Government Schemes</strong> and verify their reach to the rural population.
+                        </p>
+                        <div class="flex items-center gap-2 text-sm text-gray-400">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i> Rural Villages
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+                        <h3 class="text-xl font-bold text-white mb-4">School Hygiene Awareness</h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Conducted awareness drives in village schools focusing on <strong>Washroom Hygiene</strong> and sanitation practices for students.
+                        </p>
+                         <div class="flex items-center gap-2 text-sm text-gray-400">
+                            <i data-lucide="school" class="w-4 h-4"></i> Village Schools
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Coordination -->
+                 <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 mb-10">
+                    <h3 class="text-xl font-bold text-white mb-4">Event Coordination</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Coordinated and volunteered for multiple college and community events, ensuring smooth execution and team management.
+                    </p>
+                </div>
+
+                <!-- Volunteering Gallery -->
+                <h3 class="text-xl font-semibold mb-6 text-gray-300">Impact Gallery</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Photo 1 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <!-- REPLACE THE LINK BELOW WITH YOUR PHOTO URL -->
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=600" alt="Village Visit" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                         <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Village Visit</p>
+                            <p class="text-xs text-gray-400">Government Scheme Awareness</p>
+                        </div>
+                    </div>
+                     <!-- Photo 2 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <!-- REPLACE THE LINK BELOW WITH YOUR PHOTO URL -->
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=600" alt="School Hygiene Drive" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                         <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Hygiene Drive</p>
+                            <p class="text-xs text-gray-400">School Awareness Camp</p>
+                        </div>
+                    </div>
+                     <!-- Photo 3 -->
+                    <div class="group relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-700">
+                        <!-- REPLACE THE LINK BELOW WITH YOUR PHOTO URL -->
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=600" alt="Event Coordination" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
+                         <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <p class="text-white font-medium">Event Volunteer</p>
+                            <p class="text-xs text-gray-400">Coordination Team</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-700">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-4">Let's Work Together</h2>
+                    <p class="text-gray-400">Have a project in mind or want to discuss design? Feel free to reach out.</p>
+                </div>
+
+                <!-- FORM START -->
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                            <input type="text" name="name" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                        <textarea name="message" rows="4" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition" placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    
+                    <button id="submit-btn" type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-4 rounded-lg hover:opacity-90 transition shadow-lg shadow-indigo-900/50 flex justify-center items-center gap-2">
+                        <span>Send Message</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                    
+                    <!-- Success/Error Message Container -->
+                    <p id="form-status" class="text-center text-sm mt-4 hidden"></p>
+                </form>
+
+                <div class="mt-10 flex justify-center gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition flex flex-col items-center gap-1 group">
+                        <div class="p-3 bg-gray-700 rounded-full group-hover:bg-indigo-600 transition">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs">Email</span>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition flex flex-col items-center gap-1 group">
+                        <div class="p-3 bg-gray-700 rounded-full group-hover:bg-blue-600 transition">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs">LinkedIn</span>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition flex flex-col items-center gap-1 group">
+                        <div class="p-3 bg-gray-700 rounded-full group-hover:bg-gray-600 transition">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Ramya. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // CONTACT FORM HANDLING
+        const form = document.getElementById('contact-form');
+        const btn = document.getElementById('submit-btn');
+        const status = document.getElementById('form-status');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Stop page reload
+            
+            // 1. Show loading state
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = '<span>Sending...</span> <i class="animate-spin" data-lucide="loader-2"></i>';
+            lucide.createIcons(); 
+            btn.disabled = true;
+
+            const data = new FormData(e.target);
+
+            // 2. SEND TO FORMSPREE
+            // ==========================================================
+            // Updated to your exact link
+            // ==========================================================
+            fetch("https://formspree.io/f/mldqwlov", {
+                method: "POST",
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    // Success!
+                    status.innerHTML = "Thanks! I have received your message.";
+                    status.className = "text-center text-sm mt-4 text-green-400 block";
+                    form.reset();
+                } else {
+                    // Error from Formspree
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                        } else {
+                            status.innerHTML = "Oops! There was a problem submitting your form";
+                        }
+                        status.className = "text-center text-sm mt-4 text-red-400 block";
+                    });
+                }
+            }).catch(error => {
+                // Network Error
+                status.innerHTML = "Oops! There was a network problem.";
+                status.className = "text-center text-sm mt-4 text-red-400 block";
+            }).finally(() => {
+                // Reset Button
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    if (status.className.includes("text-green-400")) {
+                        status.className = "hidden";
+                    }
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
